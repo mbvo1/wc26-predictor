@@ -1,0 +1,9 @@
+# Dependências centrais do projeto.
+# Começamos com o essencial e adicionamos conforme novos imports surgirem.
+# Sugestão: fixar as versões (==) depois que o ambiente estiver montado, rodando `pip freeze`.
+
+pandas
+numpy
+scipy
+matplotlib
+jupyter
