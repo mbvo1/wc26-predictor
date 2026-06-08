@@ -42,3 +42,22 @@ Checklist das fases. Marcar `[x]` conforme concluir.
 - [ ] Visualizações das probabilidades por seleção
 - [ ] Tabela final de chances
 - [ ] (Opcional) dashboard simples
+
+## Status — checkpoint (Fases 0–5 concluídas)
+
+**Concluído:**
+- Fase 0–1: setup, dados, EDA
+- Fase 2–4: modelo Poisson + Dixon-Coles, simulação de Monte Carlo (20k) com chaveamento oficial (Anexo C validado)
+- Fase 5: backtest, calibração de hiperparâmetros (grade), recalibração (afiação) validada, recorte por confederação
+- Predição jogo a jogo (grupos + mata-mata) e visualizações (probabilidades, tabelas de grupo, chaveamento)
+
+**Parâmetros calibrados (Fase 5):** meia-vida = 3.0 anos · peso amistoso = 1.0 · alpha = 1e-3 · afiação s = 1.61
+
+**Resultados-chave:** Argentina ~19% campeã, Brasil ~13%, Espanha ~12%. Acurácia backtest ~61%, log-loss 0.835 (vs baseline 1.05), ECE 2.8pp.
+
+**Limitações medidas:** viés intercontinental (log-loss 0.96 entre confederações vs 0.79 intra); sem dados de elenco; sobredispersão dos gols.
+
+**Falta fazer (Fase 6):**
+- Consolidar funções em `src/` (data.py, model.py, simulation.py)
+- README do projeto
+- (Opcional/futuro) termo de confederação; dado externo de elenco (Transfermarkt) — testar no backtest antes de incorporar
